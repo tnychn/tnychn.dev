@@ -1,0 +1,22 @@
+{
+  "name": "tnychn.dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run --parallel start:css start:zola",
+    "start:zola": "zola serve",
+    "start:css": "tailwindcss -i css/style.css -o static/style.css --watch=always",
+    "build": "bun run build:css && zola build",
+    "build:css": "tailwindcss -i css/style.css -o static/style.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-jinja-template": "^2.2.0",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

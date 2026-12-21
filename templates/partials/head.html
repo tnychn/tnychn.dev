@@ -1,0 +1,51 @@
+{%- set title = config.author -%}
+{%- if page?.title -%}
+  {%- set title = page.title ~ " | " ~ config.author -%}
+{%- elif section?.title -%}
+  {%- set title = section.title ~ " | " ~ config.author -%}
+{%- endif -%}
+
+{%- set description = config.description -%}
+{%- if page?.description -%}
+  {%- set description = page.description -%}
+{%- elif section?.description -%}
+  {%- set description = section.description -%}
+{%- endif -%}
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}" />
+<meta name="author" content="{{ config.author }}" />
+<link rel="canonical" href="{{ current_url | default(value=config.base_url) | safe }}" />
+<meta property="og:title" content="{{ title }}" />
+<meta property="og:description" content="{{ description }}" />
+<meta property="og:url" content="{{ current_url | default(value=config.base_url) | safe }}" />
+<meta property="og:type" content="{% if page %}article{% else %}website{% endif %}" />
+<meta property="og:site_name" content="{{ config.title }}" />
+<meta name="color-scheme" content="light dark" />
+<link
+  rel="preload"
+  as="font"
+  type="font/woff2"
+  crossorigin
+  href="{{ get_url(path='fonts/SourceSans3-Variable.woff2') }}"
+/>
+<link
+  rel="preload"
+  as="font"
+  type="font/woff2"
+  crossorigin
+  href="{{ get_url(path='fonts/PlayfairDisplay-Variable.woff2') }}"
+/>
+<link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}" />
+<link
+  rel="stylesheet"
+  href="{{ get_url(path='giallo-light.css') }}"
+  media="(prefers-color-scheme: light)"
+/>
+<link
+  rel="stylesheet"
+  href="{{ get_url(path='giallo-dark.css') }}"
+  media="(prefers-color-scheme: dark)"
+/>

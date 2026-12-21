@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@source "../templates";
+@source "../content";
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/SourceSans3-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/SourceSans3-VariableItalic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/PlayfairDisplay-Variable.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/PlayfairDisplay-VariableItalic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --color-accent: #006ab1;
+}
+
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-accent: #3794ff;
+    }
+  }
+
+  a {
+    @apply decoration-accent/50 hover:decoration-accent underline decoration-2 underline-offset-2;
+  }
+
+  nav a[aria-current="page"] {
+    @apply decoration-accent;
+  }
+
+  footer a {
+    @apply decoration-current/50 hover:decoration-current;
+  }
+}
+
+@layer utilities {
+  .prose {
+    max-width: none;
+    line-height: var(--leading-relaxed);
+
+    --tw-prose-body: var(--color-stone-900);
+    --tw-prose-headings: var(--color-stone-900);
+    --tw-prose-lead: var(--color-stone-700);
+    --tw-prose-links: var(--color-stone-900);
+    --tw-prose-bold: var(--color-stone-900);
+    --tw-prose-counters: var(--color-accent);
+    --tw-prose-bullets: var(--color-accent);
+    --tw-prose-hr: var(--color-stone-200);
+    --tw-prose-quotes: var(--color-stone-700);
+    --tw-prose-quote-borders: var(--color-accent);
+    --tw-prose-captions: var(--color-stone-700);
+    --tw-prose-kbd: var(--color-stone-900);
+    --tw-prose-kbd-shadows: color-mix(in oklab, var(--color-stone-900) 10%, transparent);
+    --tw-prose-code: var(--color-stone-900);
+    --tw-prose-th-borders: var(--color-stone-200);
+    --tw-prose-td-borders: var(--color-stone-200);
+
+    @variant dark {
+      --tw-prose-body: var(--color-stone-100);
+      --tw-prose-headings: var(--color-stone-100);
+      --tw-prose-lead: var(--color-stone-300);
+      --tw-prose-links: var(--color-stone-100);
+      --tw-prose-bold: var(--color-stone-100);
+      --tw-prose-hr: var(--color-stone-800);
+      --tw-prose-quotes: var(--color-stone-300);
+      --tw-prose-captions: var(--color-stone-300);
+      --tw-prose-kbd: var(--color-stone-100);
+      --tw-prose-kbd-shadows: color-mix(in oklab, var(--color-stone-100) 10%, transparent);
+      --tw-prose-code: var(--color-stone-100);
+      --tw-prose-th-borders: var(--color-stone-800);
+      --tw-prose-td-borders: var(--color-stone-800);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      @apply font-display font-bold text-balance;
+    }
+
+    .lead {
+      margin-block: 2em;
+    }
+
+    blockquote {
+      font-style: normal;
+      font-weight: normal;
+      color: inherit;
+      quotes: none;
+    }
+    blockquote p::before,
+    blockquote p::after {
+      content: none;
+    }
+
+    hr {
+      height: auto;
+      margin-block: 2em;
+      border: 0;
+      overflow: visible;
+      text-align: center;
+    }
+    hr::before {
+      content: "*\2002*\2002*";
+      @apply text-accent text-2xl font-black select-none;
+    }
+
+    kbd {
+      @apply rounded-none;
+    }
+
+    a {
+      font-weight: inherit;
+      @apply decoration-accent/50 hover:decoration-accent underline decoration-2 underline-offset-2;
+    }
+
+    :where(code):not(:where(pre *)) {
+      @apply rounded-none bg-stone-200 px-1 py-0.5 font-normal dark:bg-stone-800;
+    }
+
+    :where(code):not(:where(pre *))::before,
+    :where(code):not(:where(pre *))::after {
+      content: none;
+    }
+
+    pre {
+      @apply rounded-none border border-stone-200 text-sm dark:border-stone-800;
+    }
+
+    .giallo-l {
+      display: inline-block;
+      min-height: 1lh;
+      width: 100%;
+    }
+
+    .giallo-ln {
+      display: inline-block;
+      user-select: none;
+      margin-right: 1em;
+      min-width: 2ch;
+      text-align: right;
+      opacity: 0.75;
+    }
+  }
+}

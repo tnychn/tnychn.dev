@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% component bloglist(pages) %}
+  <ul class="space-y-3">
+    {% for p in pages %}
+      <li class="flex flex-col sm:flex-row sm:gap-6">
+        <time
+          datetime="{{ p.date }}"
+          class="shrink-0 text-base leading-8 text-stone-600 tabular-nums dark:text-stone-400"
+          >{{ p.date | date(format="%Y-%m-%d") }}</time
+        >
+        <a href="{{ p.permalink | safe }}">{{ p.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endcomponent bloglist %}
+
+{% block content %}
+  {% if section.content %}
+    <h1 class="font-display mb-8 text-5xl leading-tight font-bold text-balance">
+      {{- section.title -}}
+    </h1>
+    <div class="prose prose-lg mb-10">{{ section.content | safe }}</div>
+  {% endif %}
+  {% if section.pages %}
+    {{ <bloglist pages={section.pages} /> }}
+  {% else %}
+    <p class="mt-12 text-center text-stone-600 dark:text-stone-400">Nothing here yet.</p>
+  {% endif %}
+{% endblock content %}

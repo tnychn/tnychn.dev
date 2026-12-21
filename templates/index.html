@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <span
+    class="font-display mb-12 block text-center text-5xl leading-none font-black tracking-tight text-stone-950 sm:text-6xl dark:text-white"
+  >
+    {{- config.author -}}
+  </span>
+  <article class="prose prose-lg">{{- section.content | safe -}}</article>
+{% endblock content %}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    {% include "partials/head.html" %}
+  </head>
+  <body
+    class="bg-stone-50 font-sans text-lg leading-relaxed text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100"
+  >
+    <div class="mx-auto flex min-h-screen max-w-[100ch] flex-col px-5 py-10 sm:py-16">
+      {% include "partials/header.html" %}
+      <main class="flex-1">{%- block content %}{% endblock content -%}</main>
+      {% include "partials/footer.html" %}
+    </div>
+  </body>
+</html>
