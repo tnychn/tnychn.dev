@@ -36,10 +36,18 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Fira Code";
+  src: url("/fonts/FiraCode-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Playfair Display", ui-serif, Georgia, serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-mono: "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --color-accent: #006ab1;
 }
@@ -148,14 +156,13 @@
     :where(code):not(:where(pre *)) {
       @apply rounded-none bg-stone-200 px-1 py-0.5 font-normal dark:bg-stone-800;
     }
-
     :where(code):not(:where(pre *))::before,
     :where(code):not(:where(pre *))::after {
       content: none;
     }
 
     pre {
-      @apply rounded-none border border-stone-200 text-sm dark:border-stone-800;
+      @apply rounded-none border border-stone-200 text-base dark:border-stone-800;
     }
 
     .giallo-l {
@@ -163,7 +170,6 @@
       min-height: 1lh;
       width: 100%;
     }
-
     .giallo-ln {
       display: inline-block;
       user-select: none;

@@ -1,7 +1,6 @@
 {
   "name": "tnychn.dev",
   "private": true,
-  "type": "module",
   "scripts": {
     "start": "bun run --parallel start:css start:zola",
     "start:zola": "zola serve",
