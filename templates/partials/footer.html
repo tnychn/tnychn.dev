@@ -3,7 +3,7 @@
 >
   <span>© {{ now() | date(format="%Y") }} {{ config.author }}</span>
   <nav class="flex gap-4">
-    <a href="https://github.com/{{ config.extra.github }}">github</a>
+    <a href="{{ config.extra.github | safe }}">github</a>
     <a href="mailto:{{ config.extra.email }}">email</a>
   </nav>
 </footer>

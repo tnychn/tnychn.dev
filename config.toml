@@ -19,5 +19,5 @@ light_theme = "light-plus"
 dark_theme = "dark-plus"
 
 [extra]
-github = "tnychn"
+github = "https://github.com/tnychn"
 email = "tnychn@protonmail.com"

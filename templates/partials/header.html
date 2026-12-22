@@ -6,10 +6,10 @@
     >{{ config.title }}</a
   >
   <nav class="flex gap-4 text-xl font-medium">
-    {% if current_url | default(value="") == blog_url -%}
+    {%- if current_url | default(value="") == blog_url -%}
       <a aria-current="page">Blog</a>
     {%- else -%}
       <a href="{{ blog_url }}">Blog</a>
-    {%- endif %}
+    {%- endif -%}
   </nav>
 </header>

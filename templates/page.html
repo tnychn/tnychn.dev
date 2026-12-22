@@ -18,25 +18,25 @@
         {% endif -%}
       </p>
     </header>
-    <div class="prose prose-lg">{{ page.content | safe }}</div>
+    <div class="prose prose-lg">{{- page.content | safe -}}</div>
   </article>
 
-  {%- if page.lower or page.higher %}
+  {% if page.lower or page.higher %}
     <nav
       class="mt-14 -mb-8 flex justify-between gap-4 border-t border-stone-200 pt-6 text-base dark:border-stone-800"
     >
       <span class="text-left">
         {%- if page.lower -%}
           <span class="text-accent font-black select-none" aria-hidden="true">❮&ensp;</span>
-          <a href="{{ page.lower.permalink | safe }}">{{ page.lower.title }}</a>
+          <a href="{{ page.lower.permalink | safe }}">{{- page.lower.title -}}</a>
         {%- endif -%}
       </span>
       <span class="text-right">
         {%- if page.higher -%}
-          <a href="{{ page.higher.permalink | safe }}">{{ page.higher.title }}</a>
+          <a href="{{ page.higher.permalink | safe }}">{{- page.higher.title -}}</a>
           <span class="text-accent font-black select-none" aria-hidden="true">&ensp;❯</span>
         {%- endif -%}
       </span>
     </nav>
-  {%- endif %}
+  {% endif %}
 {% endblock content %}

@@ -9,7 +9,7 @@
           class="shrink-0 text-base leading-8 text-stone-600 tabular-nums dark:text-stone-400"
           >{{ p.date | date(format="%Y-%m-%d") }}</time
         >
-        <a href="{{ p.permalink | safe }}">{{ p.title }}</a>
+        <a href="{{ p.permalink | safe }}">{{- p.title -}}</a>
       </li>
     {% endfor %}
   </ul>
@@ -20,7 +20,7 @@
     <h1 class="font-display mb-8 text-5xl leading-tight font-bold text-balance">
       {{- section.title -}}
     </h1>
-    <div class="prose prose-lg mb-10">{{ section.content | safe }}</div>
+    <div class="prose prose-lg mb-10">{{- section.content | safe -}}</div>
   {% endif %}
   {% if section.pages %}
     {{ <bloglist pages={section.pages} /> }}
